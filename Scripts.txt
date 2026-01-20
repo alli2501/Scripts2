@@ -1,0 +1,186 @@
+kiosk!132
+
+select * from [GRENEDK].[dbo].[1000$Trans_ Sales Entry]
+where [Store No_] = 1000 and Date >= '03.06.2020'
+
+select Date,[Store No_] as Store,
+count(distinct [Transaction No_]) as Transactions 
+from [GRENEDK].[dbo].[1000$Trans_ Sales Entry]
+where [Store No_] = 1000 and Date >= '04.10.2020'
+group by Date,[Store No_]
+union all
+select Date,[Store No_] as Store,
+count(distinct [Transaction No_]) as Transactions 
+from [GRENEDK].[dbo].[1001$Trans_ Sales Entry]
+where [Store No_] = 1001 and Date >= '04.10.2020'
+group by Date,[Store No_]
+
+select Date, Store, Category, Round(sum(Amount),0) as Amount
+from ( 
+select Date, 
+[Store No_] as Store,
+CASE 
+  WHEN [Item Category Code] = 'FOOD' THEN [Item Category Code] 
+  ELSE 'MISC.' 
+END as Category,
+sum([Total Rounded Amt_]) as Amount 
+from [GRENEDK].[dbo].[1000$Trans_ Sales Entry]
+where [Store No_] =1000 and Date >= '04.10.2020'
+group by Date, [Store No_],[Item Category Code]
+) as t
+group by Date, Store, Category
+union
+select Date, Store, Category, Round(sum(Amount),0) as Amount
+from ( 
+select Date, 
+[Store No_] as Store,
+CASE 
+  WHEN [Item Category Code] = 'FOOD' THEN [Item Category Code] 
+  ELSE 'MISC.' 
+END as Category,
+sum([Total Rounded Amt_]) as Amount 
+from [GRENEDK].[dbo].[1001$Trans_ Sales Entry]
+where [Store No_] =1001 and Date >= '04.10.2020'
+group by Date, [Store No_],[Item Category Code]
+) as t
+group by Date, Store, Category
+
+0301-26-003918
+
+select [Item No_] as ItemNo,
+sum(Quantity) * -1 as Quantity,
+Round(sum([Total Rounded Amt_]),0) * -1 as GrossSales,
+0 as NetSales,
+0 as VAT,
+[Date] as [Date],
+[Store No_] as Shop, [Item Subgroup] as Subgroup, [Variant Code] as Variant 
+from [GRENEDK].[dbo].[1000$Trans_ Sales Entry]
+where [Store No_] = 1000 and Date >= '04.10.2020'
+group by [Date], [Store No_], [Item No_], [Item Subgroup], [Variant Code]
+union all
+select [Item No_] as ItemNo,
+sum(Quantity) * -1 as Quantity,
+Round(sum([Total Rounded Amt_]),0) * -1 as GrossSales,
+0 as NetSales,
+0 as VAT,
+[Date] as [Date],
+[Store No_] as Shop, [Item Subgroup] as Subgroup, [Variant Code] as Variant 
+from [GRENEDK].[dbo].[1001$Trans_ Sales Entry]
+where [Store No_] = 1001 and Date >= '04.10.2020'
+group by [Date], [Store No_], [Item No_], [Item Subgroup], [Variant Code]
+
+Hæ hæ, 
+
+Í viðhengi eru tímaskráningar febrúarmánaðar til yfirferðar. Sendu endilega leiðréttingar og athugasemdir sem fyrst, laun verða greidd út á morgun, 29.2.
+
+Bestu kveðjur,
+Alli
+
+0101-26-016647
+0909032840
+
+update purchases set [Date] = '11.13.2019' where [Date] = '11.17.2019'
+update purchases set [Date] = '11.05.2019' where [Date] = '11.08.2019'
+update purchases set [Date] = '10.29.2019' where [Date] = '11.02.2019'
+update purchases set [Date] = '10.22.2019' where [Date] = '10.24.2019'
+update purchases set [Date] = '10.15.2019' where [Date] = '10.18.2019'
+update purchases set [Date] = '10.08.2019' where [Date] = '10.12.2019'
+08.11. -> 05.11.
+02.11. -> 29.10.
+24.10. -> 22.10.
+18.10. -> 15.10.
+12.10. -> 08.10.
+
+0130-26-012917
+1309042890
+
+Hen322y!22
+0322-26-004173
+4403100870
+mailto:servicedesk@itrelation.dk?Subject=Reopen 120698&body=IMPORTANT: Please do not edit the subject line, add any notes about your issue below
+Hatun 29 
+40011741
+
+-- Niður á daga
+select [Item No_] as ItemNo, Date,
+sum(Quantity) * -1 as Quantity,
+Round(sum([Total Rounded Amt_]),0) * -1 as GrossSales,
+0 as NetSales,
+0 as VAT,
+Year(Date) as Year,
+[Store No_] as Shop 
+from [GRENEDK].[dbo].[1000$Trans_ Sales Entry]
+where [Store No_] = 1000
+group by Date, [Store No_], [Item No_]
+union
+select [Item No_] as ItemNo, Description, Date,
+sum(Quantity) * -1 as Quantity,
+Round(sum([Total Rounded Amt_]),0) * -1 as GrossSales,
+[Store No_] as Shop 
+from [GRENEDK].[dbo].[1000$Trans_ Sales Entry]
+where [Store No_] = 1000
+and Date >= '06.05.2017'
+group by Date, [Store No_], [Item No_], Description
+
+5377000
+
+	
+order by Date, [Store No_],[Item Category Code],[Product Group Code]
+
+select * 
+from [GRENEDK].[dbo].[1000$Trans_ Sales Entry]
+where [Store No_] = 1000 and Date >= '04.28.2017'
+union all
+select * 
+from [GRENEDK].[dbo].[1001$Trans_ Sales Entry]
+where [Store No_] = 1001 and Date >= '04.28.2017'
+
+
+group by Date, [Store No_],[Item Category Code],[Product Group Code]
+order by Date, [Store No_],[Item Category Code],[Product Group Code]
+
+Heatmap
+SELECT [Store No_] as Store,Date, MIN([Time]) as time, SUM([Total Rounded Amt_]) as total
+from [GRENEDK].[dbo].[1000$Trans_ Sales Entry]
+where [Item No_] = '40005093'
+and [Store No_] in (1000, 1001) and Date >= '12.01.2019'
+GROUP BY [Store No_],Date, datepart(hh, [Time]), floor(datepart(n, [Time])/15)
+order by [Store No_],Date
+
+// Statement - til að lesa inn í dagsuppgjör töfluna
+select convert(varchar(20), fk_dagsetning, 104), sum(upphaed), convert(varchar(20), fk_dagsetning, 104), iif(fk_shop = 1000, 'SL', 'KR') as shop
+from dagsuppgjor
+where fk_dagsetning >= '1.1.2019'
+and fk_shop=1000
+and fk_greidslumati = 9
+group by fk_shop, fk_dagsetning
+
+select max(fk_dagsetning) from dagsuppgjor
+
+Ánægjulegar stundir á útisvæðinu þínum
+Date from-to filter í NAV: 12-04-18..01-06-18
+
+select Firstname, Amount, PostalCode, LastName, AccountNumber
+from
+(
+  select value, columnname
+  from #yourtable
+) d
+pivot
+(
+  max(value)
+  for columnname in (Firstname, Amount, PostalCode, LastName, AccountNumber)
+) piv;
+
+Til að finna item í sendingu sem er á leiðinni:
+Fara í eitthvert item - Purchases - Orders
+
+698212
+
+select [Item No_] as ItemNo,
+sum(Quantity) * -1 as Quantity,
+Round(sum([Total Rounded Amt_]),0) * -1 as GrossSales,
+[Store No_] as Shop, [Item Subgroup] as Subgroup 
+from [GRENEDK].[dbo].[1000$Trans_ Sales Entry]
+where [Store No_] = 1000 and Date >= '01.01.2019'
+group by [Store No_], [Item No_], [Item Subgroup]
